@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* ===== Custom Fonts ===== */
+@theme {
+  --font-pixel: 'Press Start 2P', 'Courier New', monospace;
+  --font-retro: 'VT323', 'Courier New', monospace;
+
+  --color-night: #1a1033;
+  --color-steel: #8fa3bf;
+  --color-dark: #4a5a78;
+  --color-gold: #ffc93c;
+  --color-mint: #4de2a6;
+  --color-coral: #ff5d73;
+  --color-sky: #5ab8ff;
+  --color-ink: #f3eefc;
+  --color-panel: #241848;
+  --color-deep: #0e0820;
+}
+
+/* ===== Grid Background ===== */
+body {
+  background-color: var(--color-night);
+  background-image:
+    linear-gradient(#ffffff08 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+  background-size: 16px 16px;
+  color: var(--color-ink);
+  font-family: var(--font-retro);
+}
+
+/* ===== Floating Animation ===== */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-16px); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { text-shadow: 6px 6px 0 #000, 0 0 20px #ffc93c44; }
+  50% { text-shadow: 6px 6px 0 #000, 0 0 40px #ffc93c88, 0 0 60px #ffc93c44; }
+}
+
+.floating-title {
+  animation: float 3s ease-in-out infinite, glow-pulse 3s ease-in-out infinite;
+}
+
+.floating-slow {
+  animation: float-slow 4s ease-in-out infinite;
+}
+
+/* ===== Vault Dial Spin ===== */
+@keyframes spin-dial {
+  from { transform: rotate(-540deg); }
+  to { transform: rotate(0deg); }
+}
+
+.dial-spin {
+  transform-origin: 128px 128px;
+  animation: spin-dial 1.6s steps(12) 1 forwards;
+}
+
+/* ===== Pixel Button Shared ===== */
+.pixel-btn {
+  font-family: var(--font-pixel);
+  border: 4px solid #000;
+  box-shadow: 4px 4px 0 #000;
+  cursor: pointer;
+  transition: none;
+}
+
+.pixel-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 #000;
+}
+
+.pixel-btn:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 4px;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--color-deep); }
+::-webkit-scrollbar-thumb { background: var(--color-dark); border: 2px solid var(--color-deep); }
+
+/* ===== Details / Summary ===== */
+details { border: 4px solid #000; background: var(--color-deep); box-shadow: 4px 4px 0 #000; }
+summary { cursor: pointer; padding: 12px 14px; font-family: var(--font-pixel); font-size: 12px; line-height: 1.6; background: var(--color-dark); list-style: none; }
+summary::before { content: "+ "; color: var(--color-gold); }
+details[open] summary::before { content: "- "; }
+summary::-webkit-details-marker { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-title, .floating-slow, .dial-spin { animation: none !important; }
+}
