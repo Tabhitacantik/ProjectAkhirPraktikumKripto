@@ -21,7 +21,7 @@ export default function LandingPage() {
       <p
         className="floating-slow text-steel text-3xl m-0 font-retro"
       >
-        since 1972
+        SINCE 1972
       </p>
 
       {/* Start Button */}
