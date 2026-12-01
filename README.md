@@ -83,14 +83,3 @@ Output build akan ada di folder `dist/`.
 5. Klik **KUNCI!** untuk proses
 6. Klik **Lihat pembahasan** untuk trace detail
 7. Klik tombol **?** untuk panduan DES lengkap
-
-## 📤 Push ke GitHub
-
-```bash
-git init
-git add .
-git commit -m "feat: initial DES Vault web app"
-git branch -M main
-git remote add origin https://github.com/<username>/des-vault.git
-git push -u origin main
-```
