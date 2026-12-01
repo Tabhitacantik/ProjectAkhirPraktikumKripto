@@ -8,13 +8,16 @@ function PermTable({ name }) {
   for (let i = 0; i < t.length; i += c) {
     rows.push(t.slice(i, i + c))
   }
+
   return (
     <table className="border-collapse text-lg">
       <tbody>
         {rows.map((row, ri) => (
           <tr key={ri}>
             {row.map((v, ci) => (
-              <td key={ci} className="border-2 border-dark px-1.5 py-0.5 text-center">{v}</td>
+              <td key={ci} className="border-2 border-dark px-1.5 py-0.5 text-center">
+                {v}
+              </td>
             ))}
           </tr>
         ))}
@@ -38,6 +41,7 @@ function FlowTab() {
               <path d="M0 0L8 4L0 8z" fill="#8fa3bf" stroke="none" />
             </marker>
           </defs>
+
           {/* Data flow (left) */}
           {[
             [10, 40, 'Plainteks 64 bit'],
@@ -46,15 +50,31 @@ function FlowTab() {
           ].map(([y, h, label], i) => (
             <g key={`l${i}`}>
               <rect className="fill-deep stroke-steel" strokeWidth="3" x="10" y={y} width="270" height={h} />
-              <text fill="#f3eefc" fontFamily="VT323, monospace" fontSize="18" textAnchor="middle" x="145" y={y + h / 2 + 6}>{label}</text>
-              {i < 2 && <path d={`M145 ${y + h}L145 ${y + h + 20}`} stroke="#8fa3bf" strokeWidth="3" fill="none" markerEnd="url(#ah)" />}
+              <text fill="#f3eefc" fontFamily="VT323, monospace" fontSize="18" textAnchor="middle" x="145" y={y + h / 2 + 6}>
+                {label}
+              </text>
+              {i < 2 && (
+                <path
+                  d={`M145 ${y + h}L145 ${y + h + 20}`}
+                  stroke="#8fa3bf"
+                  strokeWidth="3"
+                  fill="none"
+                  markerEnd="url(#ah)"
+                />
+              )}
             </g>
           ))}
+
           {/* Feistel box */}
           <rect className="fill-deep stroke-steel" strokeWidth="3" x="10" y="190" width="270" height="66" />
-          <text fill="#f3eefc" fontFamily="VT323, monospace" fontSize="18" textAnchor="middle" x="145" y="210">16 ronde Feistel</text>
-          <text fill="#f3eefc" fontFamily="VT323, monospace" fontSize="18" textAnchor="middle" x="145" y="230">Li=Ri-1, Ri=Li-1 XOR f(Ri-1,Ki)</text>
+          <text fill="#f3eefc" fontFamily="VT323, monospace" fontSize="18" textAnchor="middle" x="145" y="210">
+            16 ronde Feistel
+          </text>
+          <text fill="#f3eefc" fontFamily="VT323, monospace" fontSize="18" textAnchor="middle" x="145" y="230">
+            Li=Ri-1, Ri=Li-1 XOR f(Ri-1,Ki)
+          </text>
           <path d="M145 170L145 190" stroke="#8fa3bf" strokeWidth="3" fill="none" markerEnd="url(#ah)" />
+
           {/* After feistel */}
           {[
             [286, 40, 'Tukar: R16 | L16'],
@@ -63,11 +83,24 @@ function FlowTab() {
           ].map(([y, h, label], i) => (
             <g key={`l2${i}`}>
               <rect className="fill-deep stroke-steel" strokeWidth="3" x="10" y={y} width="270" height={h} />
-              <text fill="#f3eefc" fontFamily="VT323, monospace" fontSize="18" textAnchor="middle" x="145" y={y + h / 2 + 6}>{label}</text>
-              {i === 0 && <path d="M145 256L145 286" stroke="#8fa3bf" strokeWidth="3" fill="none" markerEnd="url(#ah)" />}
-              {i < 2 && <path d={`M145 ${y + h}L145 ${y + h + 20}`} stroke="#8fa3bf" strokeWidth="3" fill="none" markerEnd="url(#ah)" />}
+              <text fill="#f3eefc" fontFamily="VT323, monospace" fontSize="18" textAnchor="middle" x="145" y={y + h / 2 + 6}>
+                {label}
+              </text>
+              {i === 0 && (
+                <path d="M145 256L145 286" stroke="#8fa3bf" strokeWidth="3" fill="none" markerEnd="url(#ah)" />
+              )}
+              {i < 2 && (
+                <path
+                  d={`M145 ${y + h}L145 ${y + h + 20}`}
+                  stroke="#8fa3bf"
+                  strokeWidth="3"
+                  fill="none"
+                  markerEnd="url(#ah)"
+                />
+              )}
             </g>
           ))}
+
           {/* Key schedule (right) */}
           {[
             [10, 'Kunci 64 bit'],
@@ -78,20 +111,48 @@ function FlowTab() {
           ].map(([y, label], i) => (
             <g key={`r${i}`}>
               <rect fill="#3a2a00" stroke="#ffc93c" strokeWidth="3" x="360" y={y} width="270" height="40" />
-              <text fill="#f3eefc" fontFamily="VT323, monospace" fontSize="18" textAnchor="middle" x="495" y={y + 26}>{label}</text>
-              {i < 4 && <path d={`M495 ${y + 40}L495 ${[70, 130, 190, 286][i]}`} stroke="#8fa3bf" strokeWidth="3" fill="none" markerEnd="url(#ah)" />}
+              <text fill="#f3eefc" fontFamily="VT323, monospace" fontSize="18" textAnchor="middle" x="495" y={y + 26}>
+                {label}
+              </text>
+              {i < 4 && (
+                <path
+                  d={`M495 ${y + 40}L495 ${[70, 130, 190, 286][i]}`}
+                  stroke="#8fa3bf"
+                  strokeWidth="3"
+                  fill="none"
+                  markerEnd="url(#ah)"
+                />
+              )}
             </g>
           ))}
-          <text x="560" y="262" textAnchor="start" fill="#ffc93c" fontFamily="VT323, monospace" fontSize="18">diulang 16 kali</text>
+
+          <text x="560" y="262" textAnchor="start" fill="#ffc93c" fontFamily="VT323, monospace" fontSize="18">
+            diulang 16 kali
+          </text>
           <path d="M360 306H322V223H284" stroke="#8fa3bf" strokeWidth="3" fill="none" markerEnd="url(#ah)" />
-          <text x="340" y="344" textAnchor="middle" fill="#ffc93c" fontFamily="VT323, monospace" fontSize="18">K1..K16</text>
+          <text x="340" y="344" textAnchor="middle" fill="#ffc93c" fontFamily="VT323, monospace" fontSize="18">
+            K1..K16
+          </text>
+
           {/* F function */}
-          <text fill="#ffc93c" fontFamily="VT323, monospace" fontSize="20" textAnchor="middle" x="320" y="462">Fungsi f(R, K) di tiap ronde</text>
+          <text fill="#ffc93c" fontFamily="VT323, monospace" fontSize="20" textAnchor="middle" x="320" y="462">
+            Fungsi f(R, K) di tiap ronde
+          </text>
           {['R (32 bit)', 'E: 32 jadi 48', 'XOR Ki (48)', '8 S-box 6→4', 'P (32 bit)'].map((label, i) => (
             <g key={`f${i}`}>
               <rect className="fill-deep stroke-steel" strokeWidth="3" x={i * 132} y="475" width="112" height="56" />
-              <text fill="#f3eefc" fontFamily="VT323, monospace" fontSize="18" textAnchor="middle" x={i * 132 + 56} y="508">{label}</text>
-              {i < 4 && <path d={`M${i * 132 + 112} 503L${i * 132 + 132} 503`} stroke="#8fa3bf" strokeWidth="3" fill="none" markerEnd="url(#ah)" />}
+              <text fill="#f3eefc" fontFamily="VT323, monospace" fontSize="18" textAnchor="middle" x={i * 132 + 56} y="508">
+                {label}
+              </text>
+              {i < 4 && (
+                <path
+                  d={`M${i * 132 + 112} 503L${i * 132 + 132} 503`}
+                  stroke="#8fa3bf"
+                  strokeWidth="3"
+                  fill="none"
+                  markerEnd="url(#ah)"
+                />
+              )}
             </g>
           ))}
         </svg>
@@ -112,6 +173,7 @@ function TablesTab() {
     ['PC1', 'PC-1 (64 jadi 56)'],
     ['PC2', 'PC-2 (56 jadi 48)'],
   ]
+
   return (
     <div>
       {tables.map(([name, label]) => (
@@ -122,20 +184,30 @@ function TablesTab() {
           </div>
         </div>
       ))}
+
       <h3 className="font-pixel text-xs text-gold mt-3.5 mb-1.5">Pergeseran bit (ronde 1-16)</h3>
       <div className="overflow-x-auto my-2">
         <table className="border-collapse text-lg">
           <thead>
             <tr>
               {T.SH.map((_, i) => (
-                <th key={i} className="border-2 border-dark px-1.5 py-0.5 text-gold bg-deep">{i + 1}</th>
+                <th key={i} className="border-2 border-dark px-1.5 py-0.5 text-gold bg-deep">
+                  {i + 1}
+                </th>
               ))}
             </tr>
           </thead>
           <tbody>
             <tr>
               {T.SH.map((s, i) => (
-                <td key={i} className={`border-2 border-dark px-1.5 py-0.5 text-center ${s === 1 ? 'bg-coral text-black' : 'bg-sky text-black'}`}>{s}</td>
+                <td
+                  key={i}
+                  className={`border-2 border-dark px-1.5 py-0.5 text-center ${
+                    s === 1 ? 'bg-coral text-black' : 'bg-sky text-black'
+                  }`}
+                >
+                  {s}
+                </td>
               ))}
             </tr>
           </tbody>
@@ -160,7 +232,9 @@ function SboxTab() {
                 <tr>
                   <th className="border-2 border-dark px-1.5 py-0.5 text-gold bg-deep"></th>
                   {Array.from({ length: 16 }, (_, c) => (
-                    <th key={c} className="border-2 border-dark px-1.5 py-0.5 text-gold bg-deep">{c}</th>
+                    <th key={c} className="border-2 border-dark px-1.5 py-0.5 text-gold bg-deep">
+                      {c}
+                    </th>
                   ))}
                 </tr>
               </thead>
@@ -169,7 +243,9 @@ function SboxTab() {
                   <tr key={r}>
                     <th className="border-2 border-dark px-1.5 py-0.5 text-gold">{r}</th>
                     {s.slice(r * 16, r * 16 + 16).map((v, ci) => (
-                      <td key={ci} className="border-2 border-dark px-1.5 py-0.5 text-center">{v}</td>
+                      <td key={ci} className="border-2 border-dark px-1.5 py-0.5 text-center">
+                        {v}
+                      </td>
                     ))}
                   </tr>
                 ))}
@@ -219,7 +295,9 @@ export default function GuideModal({ onClose }) {
   return (
     <div
       className="fixed inset-0 z-50 bg-black/65 flex justify-center items-end"
-      onClick={e => { if (e.target === e.currentTarget) onClose() }}
+      onClick={e => {
+        if (e.target === e.currentTarget) onClose()
+      }}
       role="dialog"
       aria-modal="true"
     >
@@ -241,7 +319,9 @@ export default function GuideModal({ onClose }) {
             <button
               key={name}
               onClick={() => setTab(i)}
-              className={`pixel-btn font-pixel text-xs text-black px-3.5 py-2.5 ${tab === i ? 'bg-gold' : 'bg-steel'}`}
+              className={`pixel-btn font-pixel text-xs text-black px-3.5 py-2.5 ${
+                tab === i ? 'bg-gold' : 'bg-steel'
+              }`}
             >
               {name}
             </button>
