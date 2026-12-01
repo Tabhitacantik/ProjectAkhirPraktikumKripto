@@ -94,7 +94,3 @@ git branch -M main
 git remote add origin https://github.com/<username>/des-vault.git
 git push -u origin main
 ```
-
-## 📝 Lisensi
-
-MIT © 2024
